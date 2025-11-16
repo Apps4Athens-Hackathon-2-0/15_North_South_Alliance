@@ -1,0 +1,42 @@
+{
+    "$jsonSchema": {
+        "bsonType": "object",
+        "title": "Dataset",
+        "required": [
+            "_id",
+            "dataset"
+        ],
+        "properties": {
+            "_id": {
+                "bsonType": "objectId",
+                "description": "Unique document identifier"
+            },
+            "datasetId": {
+                "bsonType": "string",
+                "description": "Photo dataset ID"
+            },
+            "snapRoadLinestring": {
+                "bsonType": "array",
+                "description": "Array of matched road coordinate pairs. Added during Geo-normalization workflow",
+                "items": {
+                    "bsonType": "array",
+                    "minItems": 2,
+                    "items": {
+                        "bsonType": [
+                            "double",
+                            "decimal"
+                        ]
+                    }
+                }
+            },
+            "snapRoadNames": {
+                "bsonType": "string",
+                "description": "Name of matched roads from matchmaking API. Added during Geo-normalization workflow"
+            },
+            "updated": {
+                "bsonType": "int",
+                "description": "Datetime (seconds) when dataset was processed in Geo-normalization workflow"
+            }
+        }
+    }
+}

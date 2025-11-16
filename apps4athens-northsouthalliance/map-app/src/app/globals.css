@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Prevent pull-to-refresh and overscroll on mobile */
+  overscroll-behavior: none;
+  /* Improve touch responsiveness */
+  touch-action: manipulation;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Ensure dialogs and overlays are properly sized on mobile */
+@media (max-width: 768px) {
+  [role="dialog"] {
+    max-width: calc(100vw - 32px) !important;
+  }
+}
+
+/* Visualization Bar Responsive Behavior */
+@media (min-width: 1024px) {
+  .visualization-bar-mobile {
+    display: none !important;
+  }
+
+  .filters-panel-mobile {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .visualization-bar-desktop {
+    display: none !important;
+  }
+
+  .filters-panel-desktop {
+    display: none !important;
+  }
+
+  /* Mobile layout - position controls side by side */
+  .filters-panel-mobile {
+    left: 12px !important;
+  }
+
+  .visualization-bar-mobile {
+    left: 64px !important;
+    transform: none !important;
+  }
+}

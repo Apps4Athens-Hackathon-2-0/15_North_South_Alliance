@@ -1,0 +1,139 @@
+{
+    "$jsonSchema": {
+        "bsonType": "object",
+        "title": "Observation",
+        "required": [
+            "_id",
+            "timestamp",
+            "dataset",
+            "lon",
+            "lat"
+        ],
+        "properties": {
+            "_id": {
+                "bsonType": "objectId",
+                "description": "Unique document identifier"
+            },
+            "photoId": {
+                "bsonType": "string",
+                "description": "Photo entity ID"
+            },
+            "photoUrl256": {
+                "bsonType": "string",
+                "description": "Photo download URL link for thumbnail"
+            },
+            "photoUrl1024": {
+                "bsonType": "string",
+                "description": "Photo download URL link for mid-sized preview"
+            },
+            "photoUrl2048": {
+                "bsonType": "string",
+                "description": "Photo download URL link for large image view"
+            },
+            "photoUrl": {
+                "bsonType": "string",
+                "description": "Photo download URL link for full image view"
+            },
+            "trashScore": {
+                "bsonType": "int",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Urban environment quality score with respect to exposed garbage or abandoned objects"
+            },
+            "trashDescription": {
+                "bsonType": "string",
+                "description": "Observation description with respect to exposed garbage or abandoned objects"
+            },
+            "vehicleScore": {
+                "bsonType": "int",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Urban environment quality score with respect to car parking etiquette or double-parked cars"
+            },
+            "vehicleDescription": {
+                "bsonType": "string",
+                "description": "Observation description with respect to car parking etiquette or double-parked cars"
+            },
+            "sidewalkScore": {
+                "bsonType": "int",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Urban environment quality score with respect to sidewalk accessibility for pedestrians or existing obstacles and unfit infrastructure"
+            },
+            "sidewalkDescription": {
+                "bsonType": "string",
+                "description": "Observation description with respect to to sidewalk accessibility for pedestrians or existing obstacles and unfit infrastructure"
+            },
+            "greenCoverScore": {
+                "bsonType": "int",
+                "minimum": 1,
+                "maximum": 3,
+                "description": "Urban environment quality score with respect to existence of trees and green spaces"
+            },
+            "greenCoverDescription": {
+                "bsonType": "string",
+                "description": "Observation description with respect to existence of trees and green spaces"
+            },
+            "datasetId": {
+                "bsonType": "string",
+                "description": "Photo dataset ID"
+            },
+            "generalDescription": {
+                "bsonType": "string",
+                "description": "Short observation description summary with respect to above factors"
+            },
+            "detailedDescription": {
+                "bsonType": "string",
+                "description": "Detailed observation description with respect to above factors, up to 200 words"
+            },
+            "timestamp": {
+                "bsonType": "int",
+                "description": "Datetime (seconds) when photo was taken"
+            },
+            "lon": {
+                "bsonType": [
+                    "double",
+                    "decimal"
+                ],
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Longitude in decimal degrees (-180 to 180)"
+            },
+            "lat": {
+                "bsonType": [
+                    "double",
+                    "decimal"
+                ],
+                "minimum": -90,
+                "maximum": 90,
+                "description": "Latitude in decimal degrees (-90 to 90)"
+            },
+            "snapLon": {
+                "bsonType": [
+                    "double",
+                    "decimal"
+                ],
+                "minimum": -180,
+                "maximum": 180,
+                "description": "Longitude of snapped point by matchmaking API in decimal degrees (-180 to 180). Added during Geo-normalization workflow"
+            },
+            "snapLat": {
+                "bsonType": [
+                    "double",
+                    "decimal"
+                ],
+                "minimum": -90,
+                "maximum": 90,
+                "description": "Latitude of snapped point by matchmaking API in decimal degrees (-90 to 90). Added during Geo-normalization workflow"
+            },
+            "referenceRoadId": {
+                "bsonType": "int",
+                "description": "Closest reference road segment ID for aggregations and mapping. Added during Geo-normalization workflow"
+            },
+            "updated": {
+                "bsonType": "int",
+                "description": "Datetime (seconds) when observation was processed in Geo-normalization workflow"
+            }
+        }
+    }
+}

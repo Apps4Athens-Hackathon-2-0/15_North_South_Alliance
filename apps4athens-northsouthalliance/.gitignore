@@ -1,0 +1,43 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+map-app/node_modules
+map-app/.pnp
+map-app/.pnp.*
+map-app/.yarn/*
+!map-app/.yarn/patches
+!map-app/.yarn/plugins
+!map-app/.yarn/releases
+!map-app/.yarn/versions
+
+# testing
+map-app/coverage
+
+# next.js
+map-app/.next/
+map-app/out/
+
+# production
+map-app/build
+
+# misc
+map-app/.DS_Store
+map-app/*.pem
+
+# debug
+map-app/npm-debug.log*
+map-app/yarn-debug.log*
+map-app/yarn-error.log*
+map-app/.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+map-app/.env*
+
+# vercel
+map-app/.vercel
+
+# typescript
+map-app/*.tsbuildinfo
+map-app/next-env.d.ts
+
+/map-reference-data/*
